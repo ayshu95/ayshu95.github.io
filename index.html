@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ayshwarya Venkataramana, software engineer building backend services and AI infrastructure at Barclays. Six-plus years across payments, cloud platforms and data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ayshu95.github.io/">
+<meta property="og:title" content="Ayshwarya Venkataramana · Software Engineer">
+<meta property="og:description" content="Backend services and AI infrastructure. Six-plus years shipping production systems, from PayPal to the GenAI platform at Barclays.">
+<meta property="og:image" content="https://ayshu95.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b5bfd'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-weight='700' font-size='30' text-anchor='middle' fill='%23c6f36b'%3EAV%3C/text%3E%3C/svg%3E">
 <title>Ayshwarya Venkataramana</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f1f0ec;--ink:#151515;--mut:#5d5d58;--tile:#ffffff;--line:#e2e0d9;--a:#3b5bfd;--b:#ff6b4a;--c:#c6f36b;--d:#ffd84d;--e:#b9a6ff}
+:root{--bg:#f1f0ec;--ink:#151515;--mut:#5d5d58;--tile:#ffffff;--line:#e2e0d9;--a:#3b5bfd;--b:#c93c1c;--c:#c6f36b;--d:#ffd84d;--e:#b9a6ff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -81,6 +89,9 @@ details li{margin:6px 0}
 .nav .lk a{text-decoration:none;padding:8px 12px;border-radius:12px;font-size:15px;color:var(--mut)}
 .nav .lk a:hover{background:var(--tile);color:var(--ink)}
 html{scroll-padding-top:64px}
+.stage{margin-top:24px;font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:center}.stage b{color:var(--ink);font-size:16px}
+.stage+.mini{margin-top:10px}
+.mini+.mini{margin-top:10px}
 </style>
 </head>
 <body>
@@ -89,7 +100,7 @@ html{scroll-padding-top:64px}
   <header class="t s8 intro" id="top">
     <p class="label">Software Engineer · Backend and AI infrastructure</p>
     <h1>Ayshwarya Venkataramana</h1>
-    <p class="lede">Building backend services and AI infrastructure at Barclays: APIs, retrieval pipelines and MCP tooling on AWS and Kubernetes. Six-plus years across payments, cloud platforms and data.</p>
+    <p class="lede">Six-plus years shipping production systems, from payment security at PayPal to the GenAI platform at Barclays. These days I build the infrastructure that makes LLMs useful at a bank.</p>
     <div class="btns"><a class="btn main" href="#contact">Get in touch</a><a class="btn" href="https://www.linkedin.com/in/ayshwarya-venkataramana" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/ayshu95" target="_blank" rel="noopener">GitHub</a></div>
   </header>
   <div class="t s4 now">
@@ -97,9 +108,9 @@ html{scroll-padding-top:64px}
     <h3>Putting LLMs into production on the GenAI team at Barclays</h3>
     <div style="display:flex;align-items:center;gap:10px"><span class="pulse"></span><span>Open to new roles · NYC, North NJ or remote</span></div>
   </div>
-  <div class="t s3 stat c1"><strong>+30%</strong><span>retrieval accuracy from reranking on hybrid search</span></div>
+  <div class="t s3 stat c1"><strong>6+ yrs</strong><span>shipping production systems across payments, cloud and AI</span></div>
   <div class="t s3 stat c2"><strong>20+</strong><span>finance users a day on a Bedrock document assistant</span></div>
-  <div class="t s3 stat c3"><strong>5 teams</strong><span>build on an MCP server exposing ~10 AI tools</span></div>
+  <div class="t s3 stat c3"><strong>~10</strong><span>AI tools exposed to other teams through MCP</span></div>
   <div class="t s3 stat c4"><strong>1M+</strong><span>transactions through 3DS and tokenization services</span></div>
 
   <div class="sec" id="work"><h2>Experience</h2><p>Payment security, CI/CD platforms, data pipelines and generative AI, all in production.</p></div>
@@ -123,31 +134,29 @@ html{scroll-padding-top:64px}
 <script>
 {
 const jobs=[
- {now:true,when:"2025 – now",co:"Barclays",title:"Software Engineer",sub:"GenAI team",
-  line:"Building the retrieval pipelines, assistants and MCP tooling that Barclays teams use to put LLMs into production.",
-  hl:[
-   {k:"+30%",h:"Retrieval accuracy",t:"Added a reranking stage on top of hybrid search over OpenSearch Serverless knowledge bases, then fixed production retrieval bugs with iterative search and relevance tuning."},
-   {k:"−25%",h:"Document review time",t:"A Claude-on-Bedrock assistant that summarizes and analyzes financial documents for 20+ daily users in finance."},
-   {k:"5 teams",h:"Build on one MCP server",t:"Exposes ~10 tools so other engineering teams can plug AI capabilities into their own workflows."}],
-  more:[
-   "Measured whether LLM output was correct by running RAG evaluation with the model risk team before production onboarding, and added tracing by deploying Langfuse on EKS against existing PostgreSQL, S3 and Redis",
-   "Tightened security on AI applications with AD-group access restrictions, Auth Proxy updates and Bedrock guardrails, and raised automated test coverage on a TypeScript authorization service",
-   "Extended structured-data retrieval with Lambda, Textract, S3 vector storage, DuckDB and Glue/Snowflake Iceberg tables, and cut AWS spend by retiring unused knowledge bases",
-   "Leads design and code review for a two-engineer team and runs daily calls with the business users"],
-  tags:["Python","TypeScript","AWS Bedrock","OpenSearch","RAG","MCP","Langfuse","EKS","Lambda","Snowflake"]},
- {when:"2023 – 2025",co:"Barclays",title:"Software Engineer",sub:"Data platform",
-  line:"Moved and reconciled large datasets for downstream consumers on the bank's data platform.",
-  hl:[
-   {k:"Java ETL",w:1,h:"Load, transform, reconcile",t:"ETL applications for large datasets, verified in Hive and tracked with per-file control counts."},
-   {k:"Spark",w:1,h:"Feeds for downstream teams",t:"Spark jobs and Oracle extracts for data consumers, with analysis in Python notebooks."}],
-  tags:["Java","Spark","Hive","Oracle","Python","Linux"]},
+ {now:true,when:"2023 – now",co:"Barclays",title:"Software Engineer",sub:"GenAI team, previously Data platform",
+  line:"Building the retrieval pipelines, assistants and MCP tooling that Barclays teams use to put LLMs into production, after two years on the bank's data platform.",
+  stages:[
+   {name:"GenAI team",when:"2025 – now",hl:[
+    {k:"+30%",h:"Retrieval accuracy",t:"Added a reranking stage on top of hybrid search over OpenSearch Serverless knowledge bases, then fixed production retrieval bugs with iterative search and relevance tuning."},
+    {k:"−25%",h:"Document review time",t:"A Claude-on-Bedrock assistant that summarizes and analyzes financial documents for 20+ daily users in finance."},
+    {k:"5 teams",h:"Build on one MCP server",t:"Exposes ~10 tools so other engineering teams can plug AI capabilities into their own workflows."}]},
+   {hl:[
+    {k:"Evals",w:1,h:"Is the LLM right?",t:"Ran RAG evaluation with the model risk team before production onboarding, and deployed Langfuse on EKS for tracing."},
+    {k:"Security",w:1,h:"Locked-down AI apps",t:"AD-group access restrictions, Auth Proxy updates, Bedrock guardrails and more tests on a TypeScript authorization service."},
+    {k:"Data",w:1,h:"Structured retrieval, lower cost",t:"Lambda, Textract, S3 vectors, DuckDB and Iceberg tables, plus cut AWS spend by retiring unused knowledge bases."},
+    {k:"Lead",w:1,h:"Design and code review",t:"Leads reviews for a two-engineer team and runs daily calls with the business users."}]},
+   {name:"Data platform",when:"2023 – 2025",hl:[
+    {k:"Java ETL",w:1,h:"Load, transform, reconcile",t:"ETL applications for large datasets, verified in Hive and tracked with per-file control counts."},
+    {k:"Spark",w:1,h:"Feeds for downstream teams",t:"Spark jobs and Oracle extracts for data consumers, with analysis in Python notebooks."}]}],
+  tags:["Python","TypeScript","AWS Bedrock","OpenSearch","RAG","MCP","Langfuse","EKS","Java","Spark","Snowflake"]},
  {when:"Aug 2020 – Aug 2021",co:"PayPal",title:"Associate Engineer",sub:"Altimetrik Corp. client",
   line:"Built payment security and decisioning services in Java for PayPal.",
   hl:[
-   {k:"1M+",h:"Transactions secured",t:"3D Secure authentication and Amex tokenization services in Java, covering 15% of total digital payment volume."},
+   {k:"15%",h:"Of digital payment volume",t:"3D Secure authentication and Amex tokenization services in Java, securing 1M+ transactions."},
    {k:"Rules",w:1,h:"Payment decisioning",t:"Implemented payment decision rules with IBM Operational Decision Manager."}],
   tags:["Java","3D Secure","Tokenization","IBM ODM"]},
- {when:"Jan 2018 – Jul 2020",co:"Ancestry",title:"Associate Engineer",sub:"Altimetrik Corp. client",
+ {when:"Jan 2018 – Jul 2020",co:"Ancestry.com",title:"Associate Engineer",sub:"Altimetrik Corp. client",
   line:"Automated how code got from a commit to production, and the cloud it ran on.",
   hl:[
    {k:"−30%",h:"Code-to-production time",t:"Automated Jenkins pipelines for containerized Spring Boot services on Docker and Kubernetes."},
@@ -187,7 +196,7 @@ const glyph={
  buddy:'<rect x="6" y="8" width="44" height="32" rx="6" fill="var(--sea)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="20" cy="22" r="3.5" fill="var(--ink)"/><circle cx="36" cy="22" r="3.5" fill="var(--ink)"/><path d="M20 30q8 6 16 0" fill="none" stroke="var(--rt)" stroke-width="3" stroke-linecap="round"/><path d="M22 48h12M28 40v8" stroke="var(--ink)" stroke-width="2.5"/>',
  travel:'<path d="M28 52s-16-16-16-28a16 16 0 0 1 32 0c0 12-16 28-16 28z" fill="var(--rt)"/><circle cx="28" cy="24" r="6" fill="var(--card)"/>'
 };
-document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<article class="t s${i===0||i===jobs.length-1?12:6} role${j.now?' cur':''}"><span class="when">${esc(j.when)}${j.now?' · Now':''}</span><h3>${esc(j.co)}</h3><p class="meta">${esc(j.title)} · ${esc(j.sub)}</p><p class="line">${esc(j.line)}</p><div class="mini">${j.hl.map(h=>`<div><strong class="${h.w?'word':''}">${esc(h.k)}</strong><h4>${esc(h.h)}</h4><p>${esc(h.t)}</p></div>`).join('')}</div>${j.more?`<details><summary>+ More from this role</summary><ul>${j.more.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>`:''}<div class="chips">${j.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<article class="t s12 role${j.now?' cur':''}"><span class="when">${esc(j.when)}</span><h3>${esc(j.co)}</h3><p class="meta">${esc(j.title)} · ${esc(j.sub)}</p><p class="line">${esc(j.line)}</p>${(j.stages||[{hl:j.hl}]).map(st=>`${st.name?`<p class="stage"><b>${esc(st.name)}</b> ${esc(st.when)}</p>`:''}<div class="mini">${st.hl.map(h=>`<div><strong class="${h.w?'word':''}">${esc(h.k)}</strong><h4>${esc(h.h)}</h4><p>${esc(h.t)}</p></div>`).join('')}</div>`).join('')}${j.more?`<details><summary>+ More from this role</summary><ul>${j.more.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>`:''}<div class="chips">${j.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
 document.getElementById('cards').innerHTML=projects.map((p,i)=>`<article class="t ${i<3?'s4':'s6'} proj"><div class="top"><svg viewBox="0 0 56 56" aria-hidden="true">${glyph[p.g]}</svg><span class="st">${esc(p.status)}</span></div><h3>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`:esc(p.name)}</h3><p>${esc(p.d)}</p><div class="chips">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
 document.getElementById('skillcols').innerHTML=skills.map(([h,l])=>`<div class="t s6 sk"><h3>${esc(h)}</h3><div class="chips">${l.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
 }
