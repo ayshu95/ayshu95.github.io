@@ -95,7 +95,7 @@ html{scroll-padding-top:64px}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Main"><div class="in"><a class="mk" href="#top">Ayshwarya V.</a><div class="lk"><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+<nav class="nav" aria-label="Main"><div class="in"><a class="mk" href="#top">Ayshwarya V.</a><div class="lk"><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
 <main class="wrap"><div class="bento">
   <header class="t s8 intro" id="top">
     <p class="label">Software Engineer · Backend and AI infrastructure</p>
@@ -116,8 +116,7 @@ html{scroll-padding-top:64px}
   <div class="sec" id="work"><h2>Experience</h2><p>Payment security, CI/CD platforms, data pipelines and generative AI, all in production.</p></div>
   <div id="jobs" style="display:contents"></div>
 
-  <div class="sec" id="projects"><h2>Projects</h2><p>Independent work exploring agents, streaming systems and hardware.</p></div>
-  <div id="cards" style="display:contents"></div>
+  <!-- Projects section hidden until a project has code to show. -->
 
   <div class="sec" id="skills"><h2>Skills</h2><p>Backend services, cloud platforms and the infrastructure that runs LLMs in production.</p></div>
   <div id="skillcols" style="display:contents"></div>
@@ -164,23 +163,6 @@ const jobs=[
    {k:"Ops",w:1,h:"Kubernetes monitoring",t:"A Python monitoring tool alongside New Relic, Prometheus and Grafana dashboards."}],
   tags:["Spring Boot","Docker","Kubernetes","Terraform","Jenkins","Prometheus"]}
 ];
-const projects=[
- {name:"Loan Applicant Risk Agent",status:"In progress",cls:"s-build",g:"agent",
-  d:"An LLM agent that assesses loan applicants through tool calls, with a validated decision tool keeping the final call deterministic. Runs fully on-prem on a self-hosted model via Ollama.",
-  tags:["Agents","Tool calling","Ollama","Python"],url:"https://github.com/ayshu95/Loan-Applicant-Risk-Agent"},
- {name:"Real-time Payment Anomaly Detector",status:"Planned",cls:"s-plan",g:"stream",
-  d:"A streaming pipeline that scores payment events as they arrive and flags unusual patterns, built to exercise distributed-systems design end to end.",
-  tags:["Streaming","Distributed systems","Payments"]},
- {name:"Closet AI",status:"Building",cls:"s-build",g:"closet",
-  d:"A wardrobe recommender on a Raspberry Pi 5: photos from a phone are auto-tagged by category, colour, warmth and formality, and outfits are suggested by occasion and live weather on a closet-side touchscreen.",
-  tags:["Raspberry Pi","Vision tagging","Kiosk UI"]},
- {name:"Desk Buddy",status:"Building",cls:"s-build",g:"buddy",
-  d:"An animated desk companion on a small Pi screen with moods, task tracking, Pomodoro focus sessions and Claude-powered chat.",
-  tags:["Raspberry Pi","Claude API","Embedded UI"]},
- {name:"Offline Travel Companion",status:"Concept",cls:"s-idea",g:"travel",
-  d:"One downloadable trip pack with maps, places and on-device translation, so a traveller with no roaming or Wi-Fi can still find food, get around and ask questions.",
-  tags:["On-device ML","Offline-first","Mobile"]}
-];
 const skills=[
  ["AI/ML infrastructure",["AWS Bedrock","RAG pipelines","Vector databases","OpenSearch","Hybrid search and reranking","MCP servers","LLM agents","LLM evaluation","Guardrails","Langfuse tracing"]],
  ["Cloud and platform",["Terraform","Amazon Web Services","Kubernetes","Docker","CI/CD","Jenkins","Infrastructure as code"]],
@@ -189,15 +171,7 @@ const skills=[
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const glyph={
- agent:'<circle cx="28" cy="28" r="10" fill="var(--rt)"/><circle cx="8" cy="10" r="5" fill="var(--con)"/><circle cx="48" cy="10" r="5" fill="var(--con)"/><circle cx="28" cy="50" r="5" fill="var(--con)"/><path d="M12 13l9 8M44 13l-9 8M28 38v7" stroke="var(--ink)" stroke-width="2.5"/>',
- stream:'<path d="M2 36 L12 30 L20 34 L28 18 L34 32 L44 26 L54 28" fill="none" stroke="var(--con)" stroke-width="3" stroke-linejoin="round"/><circle cx="28" cy="18" r="6" fill="var(--rt)"/><path d="M2 46h52" stroke="var(--line)" stroke-width="3"/>',
- closet:'<rect x="8" y="6" width="40" height="46" rx="4" fill="var(--sea)" stroke="var(--ink)" stroke-width="2.5"/><path d="M28 6v46" stroke="var(--ink)" stroke-width="2.5"/><path d="M14 18h8M34 18h8" stroke="var(--rt)" stroke-width="4" stroke-linecap="round"/>',
- buddy:'<rect x="6" y="8" width="44" height="32" rx="6" fill="var(--sea)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="20" cy="22" r="3.5" fill="var(--ink)"/><circle cx="36" cy="22" r="3.5" fill="var(--ink)"/><path d="M20 30q8 6 16 0" fill="none" stroke="var(--rt)" stroke-width="3" stroke-linecap="round"/><path d="M22 48h12M28 40v8" stroke="var(--ink)" stroke-width="2.5"/>',
- travel:'<path d="M28 52s-16-16-16-28a16 16 0 0 1 32 0c0 12-16 28-16 28z" fill="var(--rt)"/><circle cx="28" cy="24" r="6" fill="var(--card)"/>'
-};
 document.getElementById('jobs').innerHTML=jobs.map((j,i)=>`<article class="t s12 role${j.now?' cur':''}"><span class="when">${esc(j.when)}</span><h3>${esc(j.co)}</h3><p class="meta">${esc(j.title)} · ${esc(j.sub)}</p><p class="line">${esc(j.line)}</p>${(j.stages||[{hl:j.hl}]).map(st=>`${st.name?`<p class="stage"><b>${esc(st.name)}</b> ${esc(st.when)}</p>`:''}<div class="mini">${st.hl.map(h=>`<div><strong class="${h.w?'word':''}">${esc(h.k)}</strong><h4>${esc(h.h)}</h4><p>${esc(h.t)}</p></div>`).join('')}</div>`).join('')}${j.more?`<details><summary>+ More from this role</summary><ul>${j.more.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>`:''}<div class="chips">${j.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
-document.getElementById('cards').innerHTML=projects.map((p,i)=>`<article class="t ${i<3?'s4':'s6'} proj"><div class="top"><svg viewBox="0 0 56 56" aria-hidden="true">${glyph[p.g]}</svg><span class="st">${esc(p.status)}</span></div><h3>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`:esc(p.name)}</h3><p>${esc(p.d)}</p><div class="chips">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
 document.getElementById('skillcols').innerHTML=skills.map(([h,l])=>`<div class="t s6 sk"><h3>${esc(h)}</h3><div class="chips">${l.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
 }
 </script>
